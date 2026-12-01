@@ -726,3 +726,5 @@ button.work__media, a.work__media { display: block; width: 100%; padding: 0; bor
 /* contact: framed form */
 .contact .form { padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line-strong); border-radius: 20px; background: rgba(237, 230, 216, 0.025); }
 .field-row .field { align-content: start; }
+
+[hidden] { display: none !important; }

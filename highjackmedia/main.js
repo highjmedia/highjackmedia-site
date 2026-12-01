@@ -264,6 +264,15 @@ function loadCalendly(prefill) {
   box.appendChild(iframe);
 }
 
+if (new URLSearchParams(location.search).get("sent") === "1") {
+  form.hidden = true;
+  const booked = $("#booked");
+  booked.hidden = false;
+  loadCalendly({ name: "", email: "" });
+  history.replaceState(null, "", location.pathname + "#contact");
+  requestAnimationFrame(() => booked.scrollIntoView({ block: "start" }));
+}
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   statusEl.textContent = "";
@@ -286,29 +295,47 @@ form.addEventListener("submit", async (e) => {
   submitBtn.disabled = true;
   submitBtn.textContent = "Sending…";
 
-  try {
-    if (CONFIG.formEndpoint) {
-      const res = await fetch(CONFIG.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok || out.success === false || out.success === "false") throw new Error(out.message || `status ${res.status}`);
-    } else {
-      console.warn("highJackmedia: CONFIG.formEndpoint is empty, so this submission was not sent anywhere.");
-      await sleep(500);
-    }
+  const showBooked = () => {
     form.hidden = true;
     const booked = $("#booked");
     booked.hidden = false;
-    loadCalendly({ name: payload.name, email: payload.email });
+    loadCalendly({ name: payload.name || "", email: payload.email || "" });
     booked.focus();
     booked.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  };
+
+  // Fallback: a normal form post to FormSubmit, which comes back to this page.
+  const postNormally = () => {
+    form.action = CONFIG.formEndpoint.replace("/ajax/", "/");
+    form.method = "POST";
+    const add = (name, value) => {
+      const i = document.createElement("input");
+      i.type = "hidden"; i.name = name; i.value = value;
+      form.appendChild(i);
+    };
+    add("_subject", payload._subject);
+    add("_template", "table");
+    add("_captcha", "false");
+    add("_next", location.origin + location.pathname + "?sent=1#contact");
+    form._gotcha.disabled = true;
+    HTMLFormElement.prototype.submit.call(form);
+  };
+
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    const res = await fetch(CONFIG.formEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal,
+    });
+    clearTimeout(timer);
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || out.success === false || out.success === "false") throw new Error(out.message || `status ${res.status}`);
+    showBooked();
   } catch (err) {
-    statusEl.innerHTML = `Your message didn’t send. Check your connection and try again, or email <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.`;
-    statusEl.classList.add("is-error");
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Send and pick a time";
+    // No answer in time, or FormSubmit refused the background send: use the normal post.
+    postNormally();
   }
 });
