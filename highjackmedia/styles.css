@@ -728,3 +728,8 @@ button.work__media, a.work__media { display: block; width: 100%; padding: 0; bor
 .field-row .field { align-content: start; }
 
 [hidden] { display: none !important; }
+
+/* ---------- hero styles ---------- */
+.hero__styles { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; padding: 0; }
+.hero__styles li { padding: .4rem .9rem; border: 1px solid var(--line-strong); border-radius: 999px; font-size: var(--s-1); color: var(--bone); letter-spacing: .01em; }
+.hero__styles li::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: .55rem; vertical-align: .18em; border-radius: 50%; background: var(--champagne); }
