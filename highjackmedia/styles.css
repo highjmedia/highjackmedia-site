@@ -626,7 +626,7 @@ button.work__media, a.work__media { display: block; width: 100%; padding: 0; bor
 .hero__work-note { grid-column: 1 / -1; font-size: var(--s-1); color: var(--smoke); margin-top: 0.5rem; }
 @media (max-width: 960px) { .hero__work { justify-self: start; } .hero__work .work__item:nth-child(2) { margin-top: 1.5rem; } }
 .hero__work-note a { color: var(--champagne); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
-.hero__work-note a:hover { border-color: var(--champagne); }
+.hero__work-note a:hover { border-color: var(--champagne); } .hero .hero__work { grid-template-columns: repeat(3, 1fr); max-width: 680px; } @media (max-width: 560px) { .hero .hero__work { gap: 0.6rem; } .hero .hero__work .work__views { font-size: var(--s1); } .hero .hero__work .play { width: 2.6rem; height: 2.6rem; } }
 
 /* =========================================================
    v2: more contrast, proof and rhythm
