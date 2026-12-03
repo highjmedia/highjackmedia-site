@@ -337,7 +337,7 @@
                 <label class="choice"><input type="radio" name="business_type" value="Home services"><span>Home services</span></label>
                 <label class="choice"><input type="radio" name="business_type" value="Something else"><span>Something else</span></label>
               </div>
-              <p class="err" id="f-type-err" hidden>Choose the option closest to your business.</p>
+              <div class="field" id="f-other-wrap" style="margin-top: 1rem;" hidden><label for="f-other">What kind of business is it?</label><input id="f-other" name="business_type_other" type="text" placeholder="e.g. real estate, clothing brand, podcast" disabled></div> <p class="err" id="f-type-err" hidden>Choose the option closest to your business.</p>
             </fieldset>
 
             <fieldset class="field">
@@ -399,6 +399,6 @@
     </div>
   </footer>
 
-  <script src="main.js" defer></script>
+  <script>(function(){var w=document.getElementById('f-other-wrap'),i=document.getElementById('f-other');if(!w||!i)return;document.querySelectorAll('input[name="business_type"]').forEach(function(r){r.addEventListener('change',function(){var on=r.checked&&r.value==='Something else';w.hidden=!on;i.disabled=!on;if(on)i.focus();});});})();</script> <script src="main.js" defer></script>
 </body>
 </html>
