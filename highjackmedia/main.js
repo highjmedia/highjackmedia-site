@@ -127,26 +127,6 @@ tabs.forEach((t, i) => {
   });
 });
 
-/* ------------------------------------------------------------
-   Pricing: 30/60-second toggle, and plan buttons prefill the form
-   ------------------------------------------------------------ */
-let currentLength = "30";
-const plansEl = $(".plans");
-$$(".length__btn").forEach((b) => b.addEventListener("click", async () => {
-  if (b.dataset.length === currentLength) return;
-  currentLength = b.dataset.length;
-  $$(".length__btn").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-  if (!reduceMotion) { plansEl.classList.add("is-swapping"); await sleep(180); }
-  $$("[data-30]", plansEl).forEach((el) => { el.textContent = el.dataset[currentLength === "30" ? "30" : "60"]; });
-  plansEl.classList.remove("is-swapping");
-}));
-$$("[data-package]").forEach((a) => a.addEventListener("click", () => {
-  const pkg = form.querySelector(`input[name="package"][value="${a.dataset.package}"]`);
-  const len = form.querySelector(`input[name="length"][value="${currentLength} seconds"]`);
-  if (pkg) pkg.checked = true;
-  if (len) len.checked = true;
-  $("#f-package-err").hidden = true;
-}));
 
 /* ------------------------------------------------------------
    Work videos: tap to play with sound, one at a time
@@ -217,18 +197,15 @@ function validate() {
   const okCompany = company.value.trim().length > 0;
   const okPhone = phone.value.replace(/\D/g, "").length >= 10;
   const okType = !!form.querySelector('input[name="business_type"]:checked');
-  const okPackage = !!form.querySelector('input[name="package"]:checked');
 
   showError("#f-name-err", !okName, name);
   showError("#f-email-err", !okEmail, email);
   showError("#f-company-err", !okCompany, company);
   showError("#f-phone-err", !okPhone, phone);
   showError("#f-type-err", !okType);
-  showError("#f-package-err", !okPackage);
 
   const firstBad = [[okName, name], [okCompany, company], [okEmail, email], [okPhone, phone],
-    [okType, form.querySelector('input[name="business_type"]')],
-    [okPackage, form.querySelector('input[name="package"]')]].find(([ok]) => !ok);
+    [okType, form.querySelector('input[name="business_type"]')]].find(([ok]) => !ok);
   if (firstBad) firstBad[1].focus();
   return !firstBad;
 }
@@ -238,7 +215,6 @@ form.addEventListener("input", (e) => {
   const el = e.target;
   if (el.getAttribute("aria-invalid") === "true") validate();
   if (el.name === "business_type") $("#f-type-err").hidden = true;
-  if (el.name === "package") $("#f-package-err").hidden = true;
 });
 
 function loadCalendly(prefill) {
@@ -287,7 +263,7 @@ form.addEventListener("submit", async (e) => {
   const data = new FormData(form);
   const payload = Object.fromEntries(data.entries());
   delete payload._gotcha;
-  payload._subject = `New website inquiry: ${payload.company} (${payload.package}, ${payload.length})`;
+  payload._subject = `New website inquiry: ${payload.company}`;
   payload._template = "table";
   payload._captcha = "false";
   payload._replyto = payload.email;
