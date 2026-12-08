@@ -4,13 +4,13 @@
 const CONFIG = {
   // 1. Where form submissions go. FormSubmit emails each one to this address.
   //    The very first submission sends an activation email that must be clicked once.
-  formEndpoint: "https://formsubmit.co/ajax/highjmedia@gmail.com",
+  formEndpoint: "https://formsubmit.co/ajax/jack@highjackmedia.com",
 
   // 2. Your Calendly event link, e.g. "https://calendly.com/highjackmedia/intro-call"
   calendlyUrl: "",
 
   // 3. The email address shown on the site.
-  email: "highjmedia@gmail.com",
+  email: "jack@highjackmedia.com",
 };
 
 /* ------------------------------------------------------------ */
@@ -175,7 +175,7 @@ if ("IntersectionObserver" in window) {
 }
 
 /* ------------------------------------------------------------
-   Inquiry form → Formspree → Calendly
+   Inquiry form → FormSubmit → Calendly
    ------------------------------------------------------------ */
 const form = $("#inquiry");
 const statusEl = $(".form__status", form);
