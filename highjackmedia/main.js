@@ -2,9 +2,9 @@
    highJackmedia — site settings. Fill these in before launch.
    ============================================================ */
 const CONFIG = {
-  // 1. Where form submissions go. FormSubmit emails each one to this address.
-  //    The very first submission sends an activation email that must be clicked once.
-  formEndpoint: "https://formsubmit.co/ajax/jack@highjackmedia.com",
+  // 1. Where form submissions go. Web3Forms emails each one to jack@highjackmedia.com.
+  formEndpoint: "https://api.web3forms.com/submit",
+  web3formsKey: "ed3b4a7c-8583-4e00-b4d4-531920af8f3d",
 
   // 2. Your Calendly event link, e.g. "https://calendly.com/highjackmedia/intro-call"
   calendlyUrl: "",
@@ -175,7 +175,7 @@ if ("IntersectionObserver" in window) {
 }
 
 /* ------------------------------------------------------------
-   Inquiry form → FormSubmit → Calendly
+   Inquiry form → Web3Forms → Calendly
    ------------------------------------------------------------ */
 const form = $("#inquiry");
 const statusEl = $(".form__status", form);
@@ -263,10 +263,10 @@ form.addEventListener("submit", async (e) => {
   const data = new FormData(form);
   const payload = Object.fromEntries(data.entries());
   delete payload._gotcha;
-  payload._subject = `New website inquiry: ${payload.company}`;
-  payload._template = "table";
-  payload._captcha = "false";
-  payload._replyto = payload.email;
+  payload.access_key = CONFIG.web3formsKey;
+  payload.subject = `New website inquiry: ${payload.company}`;
+  payload.from_name = "highJackmedia website";
+  payload.replyto = payload.email;
 
   submitBtn.disabled = true;
   submitBtn.textContent = "Sending…";
@@ -280,19 +280,19 @@ form.addEventListener("submit", async (e) => {
     booked.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   };
 
-  // Fallback: a normal form post to FormSubmit, which comes back to this page.
+  // Fallback: a normal form post to Web3Forms, which comes back to this page.
   const postNormally = () => {
-    form.action = CONFIG.formEndpoint.replace("/ajax/", "/");
+    form.action = CONFIG.formEndpoint;
     form.method = "POST";
     const add = (name, value) => {
       const i = document.createElement("input");
       i.type = "hidden"; i.name = name; i.value = value;
       form.appendChild(i);
     };
-    add("_subject", payload._subject);
-    add("_template", "table");
-    add("_captcha", "false");
-    add("_next", location.origin + location.pathname + "?sent=1#contact");
+    add("access_key", CONFIG.web3formsKey);
+    add("subject", payload.subject);
+    add("from_name", payload.from_name);
+    add("redirect", location.origin + location.pathname + "?sent=1#contact");
     form._gotcha.disabled = true;
     HTMLFormElement.prototype.submit.call(form);
   };
@@ -311,7 +311,7 @@ form.addEventListener("submit", async (e) => {
     if (!res.ok || out.success === false || out.success === "false") throw new Error(out.message || `status ${res.status}`);
     showBooked();
   } catch (err) {
-    // No answer in time, or FormSubmit refused the background send: use the normal post.
+    // No answer in time, or the background send was refused: use the normal post.
     postNormally();
   }
 });
