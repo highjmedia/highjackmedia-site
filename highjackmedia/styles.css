@@ -741,3 +741,6 @@ button.work__media, a.work__media { display: block; width: 100%; padding: 0; bor
   .proof__item:first-child { padding-left: 0; }
   .proof__item + .proof__item { border-left: 1px solid var(--line); }
 }
+
+/* longer research-led headline */
+.hero h1 { font-size: clamp(2.5rem, 4.6vw, 4.3rem); line-height: 1.04; max-width: 15ch; }
