@@ -813,3 +813,23 @@ button.work__media, a.work__media { display: block; width: 100%; padding: 0; bor
 
 .engine__note { font-family: var(--serif); font-size: var(--s1); color: var(--bone); }
 .engine__steps p { font-size: var(--s0, 1rem); }
+
+/* content engine: exclusive package card */
+.engine__card {
+  position: relative; padding: clamp(2rem, 5vw, 4rem);
+  border: 1px solid var(--line-strong); border-radius: 28px;
+  background: linear-gradient(160deg, rgba(214,196,156,0.09), rgba(214,196,156,0.015) 45%, rgba(0,0,0,0) 100%);
+  box-shadow: 0 30px 80px -40px rgba(214,196,156,0.25), inset 0 1px 0 rgba(214,196,156,0.18);
+}
+.engine__card .section__head p:not(.engine__badge):not(.engine__eyebrow) { margin-top: 1rem; }
+.engine__tags { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.25rem; margin-bottom: 1.25rem; }
+.engine__tags .engine__eyebrow { margin: 0; }
+.engine__badge {
+  margin: 0; padding: .4rem .95rem; border-radius: 999px;
+  background: var(--champagne); color: #17140F;
+  font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+}
+@media (max-width: 560px) { .engine__card { border-radius: 20px; padding: 1.75rem 1.25rem; } }
+.engine__card .section__head .engine__badge,
+.engine__card .section__head .engine__eyebrow { margin: 0; }
+.engine__card .section__head .engine__badge { color: #17140F; }
