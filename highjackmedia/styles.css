@@ -836,3 +836,7 @@ button.work__media, a.work__media { display: block; width: 100%; padding: 0; bor
 
 /* services headline: avoid a one-word last line */
 .hero h1 { max-width: 13.5ch; text-wrap: balance; }
+
+/* services: one-on-one call prompt */
+.services__cta { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 2rem; border-top: 1px solid rgba(20,16,12,.14); display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; flex-wrap: wrap; }
+.services__cta p { font-family: var(--serif); font-size: var(--s1); line-height: 1.35; color: #1a1612; max-width: 34ch; }
