@@ -833,3 +833,6 @@ button.work__media, a.work__media { display: block; width: 100%; padding: 0; bor
 .engine__card .section__head .engine__badge,
 .engine__card .section__head .engine__eyebrow { margin: 0; }
 .engine__card .section__head .engine__badge { color: #17140F; }
+
+/* services headline: avoid a one-word last line */
+.hero h1 { max-width: 13.5ch; text-wrap: balance; }
